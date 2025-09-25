@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализатор графических файлов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Анализатор графических файлов</h1>
+            <p>Загрузите изображения для анализа их характеристик</p>
+        </header>
+        
+        <div class="upload-section">
+            <div class="upload-options">
+                <div class="upload-option">
+                    <h3>Выберите файлы</h3>
+                    <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.gif,.tif,.tiff,.bmp,.png,.pcx">
+                    <label for="fileInput" class="btn">Выбрать файлы</label>
+                </div>
+                <div class="upload-option">
+                    <h3>Или выберите папку</h3>
+                    <input type="file" id="folderInput" webkitdirectory directory multiple>
+                    <label for="folderInput" class="btn">Выбрать папку</label>
+                </div>
+            </div>
+            <p class="file-info" id="fileInfo">Файлы не выбраны</p>
+            <p class="error" id="errorMessage"></p>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+            <p>Обработка файлов: <span id="progressText">0%</span></p>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <button id="cancelBtn" class="btn btn-secondary">Отменить</button>
+        </div>
+
+        <div class="summary" id="summary">
+            <h3>Статистика обработки</h3>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="processedCount">0</span>
+                    <span class="stat-label">Обработано файлов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="processingTime">0</span>
+                    <span class="stat-label">Время обработки (мс)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="totalSize">0</span>
+                    <span class="stat-label">Общий размер (МБ)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <h3>Результаты анализа</h3>
+            <div class="table-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск по имени файла...">
+                </div>
+                <div class="results-count">
+                    Показано: <span id="shownCount">0</span> из <span id="totalCount">0</span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th data-sort="name">Имя файла <span class="sort-icon">↕</span></th>
+                            <th data-sort="width">Ширина <span class="sort-icon">↕</span></th>
+                            <th data-sort="height">Высота <span class="sort-icon">↕</span></th>
+                            <th data-sort="resolution">Разрешение <span class="sort-icon">↕</span></th>
+                            <th data-sort="depth">Глубина цвета <span class="sort-icon">↕</span></th>
+                            <th data-sort="compression">Сжатие <span class="sort-icon">↕</span></th>
+                            <th data-sort="size">Размер файла <span class="sort-icon">↕</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="no-results" id="noResults">
+                <p>Нет данных для отображения. Загрузите файлы для анализа.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
