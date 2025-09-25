@@ -406,18 +406,31 @@ function parsePngDpi(u8) {
     return null;
 }
 
+function readInt32LE(u8, off) {
+    return (u8[off] | (u8[off + 1] << 8) | (u8[off + 2] << 16) | (u8[off + 3] << 24)) | 0;
+}
+
 function parseBmpDpi(u8) {
     if (u8.length < 54) return null;
     if (u8[0] !== 0x42 || u8[1] !== 0x4D) return null;
     const dibOff = 14;
     const dibSize = readUint32LE(u8, dibOff);
     if (dibSize < 40) return null;
-    const xppm = readUint32LE(u8, dibOff + 24);
-    const yppm = readUint32LE(u8, dibOff + 28);
-    if (!xppm || !yppm) return null;
+
+    let xppm = readInt32LE(u8, dibOff + 24);
+    let yppm = readInt32LE(u8, dibOff + 28);
+    xppm = Math.abs(xppm);
+    yppm = Math.abs(yppm);
+
+    if (!xppm && !yppm) {
+        return '96 dpi';
+    }
+    if (!xppm) xppm = yppm;
+    if (!yppm) yppm = xppm;
+
     const x = Math.round(xppm / 39.3701);
     const y = Math.round(yppm / 39.3701);
-    return x === y ? x + ' dpi' : (x + 'x' + y + ' dpi');
+    return x === y ? `${x} dpi` : `${x}x${y} dpi`;
 }
 
 function parseTiffDpi(u8) {

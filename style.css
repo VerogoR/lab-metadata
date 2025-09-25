@@ -258,7 +258,6 @@ tr:hover {
     display: block;
 }
 
-/* Адаптивность */
 @media (max-width: 768px) {
     .container {
         padding: 15px;
@@ -284,7 +283,6 @@ tr:hover {
     }
 }
 
-/* Анимации */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
@@ -300,7 +298,6 @@ tr:hover {
     animation: fadeIn 0.5s ease;
 }
 
-/* Убедимся, что элементы правильно отображаются */
 .results, .summary {
     display: none;
 }
@@ -309,7 +306,6 @@ tr:hover {
     display: block;
 }
 
-/* Для отладки */
 .debug {
     border: 1px solid red;
 }
